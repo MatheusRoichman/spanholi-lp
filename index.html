@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Spanholi Móveis Planejados — Marcenaria sob medida em Uberlândia</title>
+<meta name="description" content="Móveis planejados com projeto, execução e instalação em Uberlândia e região. Cozinhas, dormitórios, salas, closets e comerciais." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="images/logo-spanholi.webp" type="image/webp" />
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --green: #0E3320;        /* deep forest, the brand */
+    --green-deep: #082014;   /* shadow on the green */
+    --green-soft: #1a4a31;   /* hover, slight lift */
+    --gold: #D4A24C;         /* the accent */
+    --gold-soft: #b88936;    /* gold on hover/active */
+    --cream: #F4EFE7;        /* page background */
+    --cream-deep: #EBE3D5;   /* alternating band */
+    --ink: #1A1A1A;          /* text on cream */
+    --ink-soft: #4a4a4a;     /* secondary text on cream */
+    --muted: #8b8b86;        /* tertiary / labels */
+    --rule: #d8d2c4;         /* hairlines */
+    --rule-on-green: rgba(212, 162, 76, 0.25);
+    --white: #ffffff;
+    --shadow: 0 1px 2px rgba(14, 51, 32, 0.04), 0 12px 40px rgba(14, 51, 32, 0.06);
+    --shadow-deep: 0 24px 60px rgba(14, 51, 32, 0.18);
+
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--gold); color: var(--green); }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- Layout primitives ---------- */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 720px) { .wrap { padding: 0 22px; } }
+
+  .section { padding: 120px 0; position: relative; }
+  @media (max-width: 720px) { .section { padding: 80px 0; } }
+
+  .section-head {
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 40px; margin-bottom: 64px;
+  }
+  @media (max-width: 720px) {
+    .section-head { flex-direction: column; align-items: start; gap: 16px; margin-bottom: 40px; }
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .eyebrow.on-green { color: var(--gold); }
+
+  .marker {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 5.2vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    margin: 8px 0 0;
+  }
+  .title em {
+    font-style: italic;
+    color: var(--green);
+    font-weight: 400;
+  }
+  .title.on-green { color: var(--cream); }
+  .title.on-green em { color: var(--gold); }
+
+  .lede {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .lede.on-green { color: rgba(244, 239, 231, 0.72); }
+
+  /* ---------- Diamond motif (lifted from the logo) ---------- */
+  .diamond {
+    display: inline-block;
+    width: 12px; height: 12px;
+    transform: rotate(45deg);
+    border: 1px solid var(--gold);
+    position: relative;
+  }
+  .diamond::before {
+    content: ""; position: absolute; inset: 3px;
+    border: 1px solid var(--gold);
+  }
+  .diamond.solid { background: var(--gold); border-color: var(--gold); }
+  .diamond.solid::before { display: none; }
+
+  .deco-rule {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--gold);
+  }
+  .deco-rule .line { flex: 1; height: 1px; background: var(--gold); opacity: 0.5; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    background: rgba(244, 239, 231, 0.82);
+    border-bottom: 1px solid transparent;
+    transition: border-color 320ms ease, background 320ms ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--rule); }
+
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--serif); font-weight: 400;
+    letter-spacing: 0.18em; font-size: 18px;
+  }
+  .brand-mark {
+    width: 28px; height: 28px;
+    background: var(--green); color: var(--gold);
+    display: grid; place-items: center;
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0; line-height: 1;
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+  }
+  .brand-mark .diamond { width: 9px; height: 9px; border-color: var(--gold); }
+  .brand-mark .diamond::before { inset: 2px; border-color: var(--gold); }
+  .brand-name { color: var(--ink); }
+
+  .nav-links {
+    display: flex; gap: 32px; align-items: center;
+    font-size: 13px; letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .nav-links a { transition: color 200ms ease; position: relative; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 280ms ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--sans);
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500;
+    padding: 14px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--green);
+    box-shadow: 0 8px 24px rgba(212, 162, 76, 0.25);
+  }
+  .btn-gold:hover {
+    background: var(--gold-soft); transform: translateY(-1px);
+    box-shadow: 0 10px 30px rgba(212, 162, 76, 0.35);
+  }
+  .btn-ghost-green {
+    background: transparent; color: var(--cream);
+    border-color: rgba(244, 239, 231, 0.28);
+  }
+  .btn-ghost-green:hover {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .btn-ghost-cream {
+    background: transparent; color: var(--green);
+    border-color: var(--green);
+  }
+  .btn-ghost-cream:hover { background: var(--green); color: var(--cream); }
+  .btn-green {
+    background: var(--green); color: var(--cream);
+  }
+  .btn-green:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero (green) ---------- */
+  .hero {
+    background: var(--green);
+    color: var(--cream);
+    padding: 140px 0 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    /* subtle vertical gradient + grain */
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(212, 162, 76, 0.10), transparent 55%),
+      linear-gradient(to bottom, var(--green-deep) 0%, var(--green) 30%, var(--green) 100%);
+    pointer-events: none;
+  }
+  .hero::after {
+    /* very subtle noise texture */
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' /%3E%3CfeColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.64 0 0 0 0 0.30 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero { padding: 100px 0 110px; }
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .line {
+    width: 48px; height: 1px; background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(44px, 7vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 36px;
+    color: var(--cream);
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold); font-weight: 400;
+  }
+
+  .hero p.lede {
+    font-size: 17px;
+    color: rgba(244, 239, 231, 0.78);
+    max-width: 480px;
+    line-height: 1.7;
+    margin: 0 0 40px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .hero-side {
+    display: flex; flex-direction: column; gap: 28px;
+    padding-bottom: 12px;
+  }
+  .hero-side .stat {
+    border-top: 1px solid var(--rule-on-green);
+    padding-top: 20px;
+  }
+  .hero-side .stat-num {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .hero-side .stat-num .plus { font-size: 26px; }
+  .hero-side .stat-label {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(244, 239, 231, 0.6);
+    margin-top: 8px;
+  }
+
+  /* ---------- Strip (between hero and projects) ---------- */
+  .strip {
+    background: var(--green-deep);
+    color: var(--cream);
+    padding: 28px 0;
+    overflow: hidden;
+  }
+  .strip-inner {
+    display: flex; gap: 60px;
+    font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(244, 239, 231, 0.72);
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .strip-inner .dot { color: var(--gold); }
+
+  /* ---------- Section: Projects (cream) ---------- */
+  .projects { background: var(--cream); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 28px;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 22px; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    opacity: 0;
+    animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    cursor: pointer;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-img {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--cream-deep);
+    border-radius: 2px;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .card-img::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14, 51, 32, 0.55), transparent 45%);
+    opacity: 0; transition: opacity 360ms ease;
+  }
+  .card:hover .card-img::after { opacity: 1; }
+
+  .card-meta {
+    padding: 18px 4px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px;
+  }
+  .card-name {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .card-tag {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-soft);
+    flex-shrink: 0;
+  }
+  .card-desc {
+    padding: 8px 4px 0;
+    font-size: 13px; color: var(--ink-soft); line-height: 1.55;
+  }
+
+  /* ---------- Section: Process (cream-deep band) ---------- */
+  .process {
+    background: var(--cream-deep);
+    position: relative;
+  }
+  .process::before {
+    /* top hairline */
+    content: ""; position: absolute; left: 0; right: 0; top: 0;
+    height: 1px; background: var(--rule);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 8px;
+  }
+  @media (max-width: 880px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  .step {
+    padding: 32px 28px 32px 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .step + .step { border-left: 1px solid var(--rule); padding-left: 28px; }
+  @media (max-width: 880px) {
+    .step:nth-child(3) { border-left: none; padding-left: 0; }
+    .step:nth-child(odd) { padding-right: 28px; }
+  }
+  @media (max-width: 480px) {
+    .step + .step { border-left: none; padding-left: 0; }
+  }
+
+  .step-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; color: var(--gold-soft);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .step p {
+    margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-soft);
+  }
+
+  /* ---------- Section: Testimonials (green) ---------- */
+  .testi {
+    background: var(--green);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .testi::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at bottom left, rgba(212, 162, 76, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .testi .wrap { position: relative; z-index: 2; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 760px) { .testi-grid { grid-template-columns: 1fr; } }
+
+  .quote {
+    border: 1px solid var(--rule-on-green);
+    padding: 36px 32px 32px;
+    border-radius: 2px;
+    background: rgba(8, 32, 20, 0.35);
+    position: relative;
+    transition: border-color 360ms ease, transform 360ms ease;
+  }
+  .quote:hover {
+    border-color: rgba(212, 162, 76, 0.5);
+    transform: translateY(-2px);
+  }
+  .quote .mark {
+    position: absolute; top: 18px; right: 24px;
+    color: var(--gold); opacity: 0.4;
+    font-family: var(--serif); font-size: 60px; line-height: 1;
+    font-weight: 300;
+  }
+  .quote p {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--cream);
+    margin: 0 0 24px;
+    font-weight: 300;
+    letter-spacing: -0.005em;
+  }
+  .quote-author {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    color: rgba(244, 239, 231, 0.78);
+  }
+  .quote-author .who {
+    font-family: var(--sans); font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+  }
+  .quote-author .stars {
+    color: var(--gold); letter-spacing: 0.1em; font-size: 12px;
+  }
+  .quote-author .sep {
+    width: 1px; height: 12px; background: var(--rule-on-green);
+  }
+
+  /* ---------- Section: Contact / Quote form (cream) ---------- */
+  .contact {
+    background: var(--cream);
+    position: relative;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .contact-info h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 8px 0 28px;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--green); font-weight: 400; }
+
+  .contact-info p {
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin: 0 0 32px;
+    max-width: 440px;
+  }
+
+  .info-list { list-style: none; padding: 0; margin: 0; }
+  .info-list li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .info-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .info-list .label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+    min-width: 90px;
+    padding-top: 2px;
+  }
+  .info-list .value {
+    font-size: 15px; color: var(--ink); line-height: 1.5;
+  }
+  .info-list a.value:hover { color: var(--green); }
+
+  /* Form */
+  .form {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 44px 40px;
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 560px) {
+    .form { padding: 32px 24px; }
+  }
+  .form h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .form-sub {
+    font-size: 13px; color: var(--ink-soft); margin: 0 0 28px;
+  }
+
+  .field { margin-bottom: 24px; }
+  .field label {
+    display: block;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+    padding: 10px 0;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 220ms ease;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--green); }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231A1A1A' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    cursor: pointer;
+  }
+
+  .ambientes {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 4px;
+  }
+  .chip {
+    font-size: 12px; letter-spacing: 0.05em;
+    padding: 8px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    transition: all 220ms ease;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--green); color: var(--green); }
+  .chip.active {
+    background: var(--green); color: var(--cream); border-color: var(--green);
+  }
+
+  .form-submit { width: 100%; margin-top: 8px; }
+
+  .form-foot {
+    margin-top: 18px; font-size: 12px; color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--green-deep);
+    color: rgba(244, 239, 231, 0.7);
+    padding: 80px 0 32px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 880px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 480px) {
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+
+  .foot-brand .brand { color: var(--cream); margin-bottom: 16px; }
+  .foot-brand .brand-name { color: var(--cream); }
+  .foot-brand p {
+    font-size: 14px; line-height: 1.65;
+    color: rgba(244, 239, 231, 0.6);
+    max-width: 320px;
+  }
+
+  .foot-col h4 {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+    margin: 0 0 18px;
+  }
+  .foot-col ul { list-style: none; padding: 0; margin: 0; }
+  .foot-col li { padding: 6px 0; font-size: 14px; }
+  .foot-col a { transition: color 200ms ease; color: rgba(244, 239, 231, 0.7); }
+  .foot-col a:hover { color: var(--gold); }
+
+  .foot-bottom {
+    border-top: 1px solid var(--rule-on-green);
+    padding-top: 28px;
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 12px;
+    color: rgba(244, 239, 231, 0.45);
+    letter-spacing: 0.04em;
+  }
+  .foot-bottom em {
+    font-family: var(--serif); font-style: italic;
+    color: var(--gold); opacity: 0.85;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green); color: var(--cream);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 13px; letter-spacing: 0.04em;
+    box-shadow: var(--shadow-deep);
+    border: 1px solid var(--gold);
+    opacity: 0; pointer-events: none;
+    transition: all 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Mobile menu (simple toggle) ---------- */
+  .nav-toggle {
+    display: none;
+    background: transparent; border: 1px solid var(--rule);
+    width: 42px; height: 42px;
+    border-radius: 999px;
+    cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  .nav-toggle svg { width: 16px; height: 16px; }
+  @media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-cta { display: none; }
+  }
+
+  .mobile-menu {
+    display: none;
+    border-top: 1px solid var(--rule);
+    background: var(--cream);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu .wrap { padding-top: 24px; padding-bottom: 24px; }
+  .mobile-menu a {
+    display: block; padding: 14px 0;
+    font-size: 16px; color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: 0.02em;
+  }
+  .mobile-menu a:last-of-type { border-bottom: none; }
+  .mobile-menu .btn { margin-top: 16px; width: 100%; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 800ms ease, transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Small utilities ---------- */
+  .row { display: flex; gap: 16px; }
+  .row > * { flex: 1; }
+  @media (max-width: 480px) { .row { flex-direction: column; gap: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Spanholi Móveis Planejados">
+      <span class="brand-mark"><span class="diamond"></span></span>
+      <span class="brand-name">SPANHOLI</span>
+    </a>
+    <div class="nav-links" role="navigation">
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Processo</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="#contato" class="btn btn-gold nav-cta">Solicitar orçamento</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="wrap">
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Processo</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+      <a href="#contato" class="btn btn-gold">Solicitar orçamento</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="line"></span>
+          <span>Marcenaria sob medida · Uberlândia</span>
+        </div>
+        <h1>Móveis planejados para a casa<br/>que você <em>imaginou.</em></h1>
+        <p class="lede">Projeto, execução e instalação cuidadosa. Cada peça pensada para o seu espaço — do desenho técnico ao último detalhe na sua casa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#contato">Solicitar orçamento</a>
+          <a class="btn btn-ghost-green" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="stat">
+          <div class="stat-num">+10 <span class="plus">anos</span></div>
+          <div class="stat-label">de marcenaria fina</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">projetos sob medida</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5,0 <span class="plus">★</span></div>
+          <div class="stat-label">no Google · clientes Spanholi</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STRIP ============== -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span>Cozinhas</span><span class="dot">◆</span>
+    <span>Dormitórios</span><span class="dot">◆</span>
+    <span>Salas</span><span class="dot">◆</span>
+    <span>Closets</span><span class="dot">◆</span>
+    <span>Comerciais</span>
+  </div>
+</div>
+
+<!-- ============== PROJETOS ============== -->
+<section class="section projects" id="projetos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="marker">001 — Portfólio</div>
+        <h2 class="title">Projetos que <em>moram</em><br/>em Uberlândia.</h2>
+      </div>
+      <p class="lede">Uma seleção de ambientes entregues recentemente. Cada projeto começa com uma visita técnica e termina com a instalação no seu tempo.</p>
+    </div>
+
+    <div class="grid" id="projects-grid">
+      <!-- cards rendered by JS to control stagger and avoid markup repetition -->
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROCESSO ============== -->
+<section class="section process" id="processo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="marker">002 — Como trabalhamos</div>
+        <h2 class="title">Do primeiro encontro à <em>instalação.</em></h2>
+      </div>
+      <p class="lede">Um processo direto, com prazos respeitados e contato pessoal em cada etapa. Quem assina o projeto é quem entrega na sua casa.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num"><span class="diamond solid"></span> Etapa 01</div>
+        <h3>Visita técnica</h3>
+        <p>Vamos até o seu espaço para entender suas rotinas, medir com precisão e conversar sobre o que você imagina.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="diamond solid"></span> Etapa 02</div>
+        <h3>Projeto 3D</h3>
+        <p>Você visualiza cada ambiente em 3D antes de qualquer corte. Ajustamos materiais, cores e funções até estar exatamente como deve ser.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="diamond solid"></span> Etapa 03</div>
+        <h3>Execução em ateliê</h3>
+        <p>Marcenaria feita com MDF de primeira linha, ferragens importadas e acabamento conferido peça a peça.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num"><span class="diamond solid"></span> Etapa 04</div>
+        <h3>Instalação</h3>
+        <p>Equipe própria, montagem cuidadosa, ambiente entregue limpo. Pontualidade no prazo combinado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DEPOIMENTOS ============== -->
+<section class="section testi" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="marker" style="color: var(--gold);">003 — Depoimentos</div>
+        <h2 class="title on-green">O que <em>os clientes</em><br/>dizem da gente.</h2>
+      </div>
+      <p class="lede on-green">Avaliações reais publicadas no Google Maps. Cada projeto é uma relação — e isso aparece em cada palavra.</p>
+    </div>
+
+    <div class="testi-grid">
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Super indico! Profissional excelente, comprometido, detalhista e muito caprichoso. Empresa pontual, entrega rápida e no prazo combinado. Nota 1000.</p>
+        <div class="quote-author">
+          <span class="who">Nathalia Nunes Sparvoli</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Excelente! Móveis planejados com design lindo, sempre pensando na praticidade e planejamento dos espaços. Parabéns.</p>
+        <div class="quote-author">
+          <span class="who">Cleuza Gheller</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Recomendo, muito detalhista, materiais de qualidade, o melhor do segmento na região.</p>
+        <div class="quote-author">
+          <span class="who">Douglas (3108mestre)</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Recomendo, ótimo atendimento, móveis de qualidade, comprometimento de trabalho. Super indico.</p>
+        <div class="quote-author">
+          <span class="who">Vania Cordova</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Estou satisfeito com a experiência nesta empresa. Sérios, pontuais e competentes.</p>
+        <div class="quote-author">
+          <span class="who">Giovan Santos</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="quote reveal">
+        <div class="mark">”</div>
+        <p>Ótimo trabalho, superou a expectativa.</p>
+        <div class="quote-author">
+          <span class="who">Vânia Maria Pirolli</span>
+          <span class="sep"></span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTATO / ORÇAMENTO ============== -->
+<section class="section contact" id="contato">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <div class="marker">004 — Vamos conversar</div>
+        <h2>Conte sobre seu <em>projeto.</em></h2>
+        <p>Preencha ao lado com algumas informações e levamos a conversa pelo WhatsApp. Atendemos Uberlândia e região com agenda flexível.</p>
+
+        <ul class="info-list">
+          <li>
+            <span class="label">Atelier</span>
+            <span class="value">R. Rodrigo Antônio de Morais, 56<br/>Shopping Park · Uberlândia · MG<br/>CEP 38425-553</span>
+          </li>
+          <li>
+            <span class="label">WhatsApp</span>
+            <a class="value" href="https://api.whatsapp.com/send/?phone=5534984185711&text=Ol%C3%A1%2C+gostaria+de+realizar+um+or%C3%A7amento+para+m%C3%B3veis+planejados%21" target="_blank" rel="noopener">(34) 98418-5711</a>
+          </li>
+          <li>
+            <span class="label">Atendimento</span>
+            <span class="value">Segunda a sexta · 08h–18h<br/>Sábado · sob agendamento</span>
+          </li>
+          <li>
+            <span class="label">Redes</span>
+            <span class="value">
+              <a href="https://www.instagram.com/spanholiplanejados/" target="_blank" rel="noopener">@spanholiplanejados</a> ·
+              <a href="https://www.facebook.com/profile.php?id=61568393387788" target="_blank" rel="noopener">Facebook</a>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form reveal" id="quote-form" novalidate>
+        <h3>Solicitar orçamento</h3>
+        <p class="form-sub">Resposta em até 1 dia útil. Sem compromisso.</p>
+
+        <div class="field">
+          <label>Ambientes desejados</label>
+          <div class="ambientes" id="ambientes">
+            <button type="button" class="chip" data-amb="Cozinha">Cozinha</button>
+            <button type="button" class="chip" data-amb="Dormitório">Dormitório</button>
+            <button type="button" class="chip" data-amb="Sala">Sala</button>
+            <button type="button" class="chip" data-amb="Closet">Closet</button>
+            <button type="button" class="chip" data-amb="Banheiro">Banheiro</button>
+            <button type="button" class="chip" data-amb="Comercial">Comercial</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="whats">WhatsApp</label>
+            <input id="whats" name="whats" type="tel" placeholder="(34) 9 9999-9999" autocomplete="tel" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="prazo">Quando pretende iniciar?</label>
+          <select id="prazo" name="prazo">
+            <option value="">Selecionar…</option>
+            <option>O quanto antes</option>
+            <option>Em 1–3 meses</option>
+            <option>Em 3–6 meses</option>
+            <option>Apenas pesquisando ainda</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="msg">Conte um pouco do projeto (opcional)</label>
+          <textarea id="msg" name="msg" placeholder="Ex.: apartamento novo no Granja Marileusa, quero cozinha e dormitório integrados, gosto do estilo do projeto verde do site…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-green form-submit">Enviar pelo WhatsApp →</button>
+
+        <div class="form-foot">
+          Pagamento e prazos combinados após visita técnica.<br/>
+          Seus dados são usados apenas para retornar o contato.
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <span class="brand-mark"><span class="diamond"></span></span>
+          <span class="brand-name">SPANHOLI</span>
+        </div>
+        <p>Marcenaria fina e móveis planejados em Uberlândia. Projeto, execução e instalação assinados pelo Jean Spanholi.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://api.whatsapp.com/send/?phone=5534984185711&text=Ol%C3%A1%2C+gostaria+de+realizar+um+or%C3%A7amento+para+m%C3%B3veis+planejados%21" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/spanholiplanejados/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61568393387788" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Atelier</h4>
+        <ul>
+          <li>R. Rodrigo Antônio de Morais, 56</li>
+          <li>Shopping Park · Uberlândia, MG</li>
+          <li>CEP 38425-553</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Spanholi Móveis Planejados · Todos os direitos reservados</span>
+      <span>Feito com <em>cuidado</em> em Uberlândia</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Mensagem preparada — abrindo WhatsApp.</div>
+
+<script>
+  /* ---------------- DATA ---------------- */
+  const PROJECTS = [
+    {
+      img: "images/cozinha-laca-cinza.webp",
+      name: "Cozinha em laca cinza",
+      tag: "Santa Mônica",
+      desc: "Bancada longa em granito, frentes shaker em laca cinza grafite e ilha integrada com torneira filtrante."
+    },
+    {
+      img: "images/sala-painel-ripado.webp",
+      name: "Sala com painel ripado",
+      tag: "Granja Marileusa",
+      desc: "Painel em madeira clara ripada, base flutuante em laca off-white e detalhe em palhinha natural."
+    },
+    {
+      img: "images/dormitorio-painel-ripado.webp",
+      name: "Suíte com cabeceira em ripado",
+      tag: "Tabajaras",
+      desc: "Cabeceira inteira em ripado de madeira clara, iluminação indireta em LED quente e criados embutidos."
+    },
+    {
+      img: "images/cozinha-revestimento-3d.webp",
+      name: "Cozinha com revestimento 3D",
+      tag: "Jardim Karaíba",
+      desc: "Bancada em granito preto absoluto, frentes em laca off-white com puxador perfil e nicho em madeira clara."
+    },
+    {
+      img: "images/sala-tv-ripado-claro.webp",
+      name: "Home theater em ripado claro",
+      tag: "Morada da Colina",
+      desc: "Painel ripado em tom mel, rack flutuante em madeira maciça e moldura branca em torno da TV."
+    },
+    {
+      img: "images/cozinha-verde-sage.webp",
+      name: "Despensa em verde sage",
+      tag: "Cidade Jardim",
+      desc: "Armário alto em laca verde sage, prateleiras em madeira clara e nicho técnico para adega/freezer."
+    }
+  ];
+
+  /* ---------------- HELPERS ---------------- */
+  const $  = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------------- RENDER: PROJECTS ---------------- */
+  function renderProjects() {
+    const grid = $("#projects-grid");
+    grid.innerHTML = PROJECTS.map((p, i) => `
+      <article class="card" style="animation-delay:${i * 80}ms">
+        <div class="card-img"><img src="${p.img}" alt="${p.name} — Spanholi Móveis Planejados" loading="lazy" decoding="async"/></div>
+        <div class="card-meta">
+          <h3 class="card-name">${p.name}</h3>
+          <span class="card-tag">${p.tag}</span>
+        </div>
+        <p class="card-desc">${p.desc}</p>
+      </article>
+    `).join("");
+  }
+
+  /* ---------------- NAV: scroll state + mobile ---------------- */
+  function initNav() {
+    const nav = $("#nav");
+    const onScroll = () => {
+      if (window.scrollY > 10) nav.classList.add("scrolled");
+      else nav.classList.remove("scrolled");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const toggle = $("#nav-toggle");
+    const menu = $("#mobile-menu");
+    toggle.addEventListener("click", () => menu.classList.toggle("open"));
+    $$("#mobile-menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+  }
+
+  /* ---------------- REVEAL ---------------- */
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(e => e.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(e => io.observe(e));
+  }
+
+  /* ---------------- AMBIENTES (chips) ---------------- */
+  const ambientesSelected = new Set();
+  function initAmbientes() {
+    $$("#ambientes .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const v = btn.getAttribute("data-amb");
+        if (ambientesSelected.has(v)) {
+          ambientesSelected.delete(v);
+          btn.classList.remove("active");
+        } else {
+          ambientesSelected.add(v);
+          btn.classList.add("active");
+        }
+      });
+    });
+  }
+
+  /* ---------------- TOAST ---------------- */
+  function showToast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  /* ---------------- FORM SUBMIT -> WHATSAPP ---------------- */
+  function initForm() {
+    const form = $("#quote-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nome  = $("#nome").value.trim();
+      const whats = $("#whats").value.trim();
+      const prazo = $("#prazo").value.trim();
+      const msg   = $("#msg").value.trim();
+      const ambientes = Array.from(ambientesSelected);
+
+      if (!nome || !whats) {
+        showToast("Preencha nome e WhatsApp.");
+        if (!nome) $("#nome").focus(); else $("#whats").focus();
+        return;
+      }
+
+      const lines = [
+        `Olá, gostaria de solicitar um orçamento para móveis planejados!`,
+        ``,
+        `*Nome:* ${nome}`,
+        `*WhatsApp:* ${whats}`
+      ];
+      if (ambientes.length) lines.push(`*Ambientes:* ${ambientes.join(", ")}`);
+      if (prazo)            lines.push(`*Início:* ${prazo}`);
+      if (msg)              lines.push(``, `*Projeto:*`, msg);
+
+      const text = encodeURIComponent(lines.join("\n"));
+      const url  = `https://api.whatsapp.com/send/?phone=5534984185711&text=${text}`;
+
+      showToast("Mensagem preparada — abrindo WhatsApp…");
+      setTimeout(() => window.open(url, "_blank", "noopener"), 350);
+    });
+  }
+
+  /* ---------------- INIT ---------------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    renderProjects();
+    initNav();
+    initReveal();
+    initAmbientes();
+    initForm();
+  });
+</script>
+</body>
+</html>
